@@ -22,6 +22,7 @@ Stack: TypeScript 5.9 (strict) · NestJS 11 · Prisma 7 + PostgreSQL 16 · Redis
 8. **Server Components by default** in `apps/web`; `'use client'` only for hooks, events, or browser APIs.
 9. **Check existing `package.json` files before adding a dependency.** New deps must be open source or have a meaningful free tier.
 10. **Log every mutation** with a dot-namespaced event and `requestId`; never log secrets.
+11. **All code is written in English**, even when the conversation is in Spanish or another language. This covers identifiers, comments, log events and messages, error messages, test names, and commit messages. User-facing copy is the only exception: it lives in `apps/web/src/i18n/messages/` (`es.json`, `en.json`).
 
 ## Map
 
@@ -47,7 +48,8 @@ apps/web/                 Next.js app (port 3000)
 packages/types/           @repo/types — shared interfaces + Zod, built to dist/ (CJS)
 packages/eslint-config/   shared ESLint flat configs (the enforced style rules)
 packages/tsconfig/        tsconfig presets
-.claude/                  rules/ (auto-loaded by path), skills/, commands/, plans/, archive/ (history, not rules)
+.claude/                  rules/ (auto-loaded by path), skills/, agents/, shared/story/ (story workflow rules), plans/, archive/ (history, not rules)
+.agents/                  PRD.md; stories/ (story workflow artifacts, committed)
 ```
 
 ## Where new code goes
@@ -86,13 +88,15 @@ Path-scoped rules in `.claude/rules/` load automatically when you read or edit a
 - `frontend/nextjs.md`, `frontend/e2e.md` — `apps/web`
 - `infra/build-ci-docker.md` — package.json, turbo, CI, Dockerfiles, env vars
 
-Skills: `new-api-module`, `schema-migration`, `rules-check-drift`, `prime-codebase`. Commands: `/planning`, `/execute`, `/validate`, `/commit`, `/check-ignore-comments`.
+Skills: `new-api-module`, `schema-migration`, `rules-check-drift`, `prime-ecommerce` (scopes: `storefront`, `admin`, `platform`, `ai-layer`, app, module, aspect), `plan-create-prd` → `plan-architecture` → `plan-slice-epic` (epics in `.agents/epics/`), `ai-layer-scan` (temporary).
+
+Story workflow (one GitHub issue or feature, start to finish): `/story-init` → `/story-spec` → `/story-plan` → `/story-implement` → `/story-validate` → `/story-review` → `/story-fix` (then `/story-validate` → `/story-review` until approved) → `/story-retro`, with `/story-resume` to pick up a story. Subagents: `story-architect`, `story-implementer`, `story-reviewer`. Rules live in `.claude/shared/story/`, and artifacts in `.agents/stories/<id>-<slug>/`.
 
 ## Done means
 
 A feature is done only when all of these hold — report which ones you ran and which you could not:
 
-1. `/validate` passes (format, lint, typecheck, tests, build, rules drift check).
+1. The gates pass: `/story-validate` for a story, or the same commands by hand (`.claude/shared/story/validation.md` § Gates, which mirror CI): install, format, lint, typecheck, test, build.
 2. New services have unit tests built on `test/factories/`; new user-facing flows have or update a Playwright spec with `data-testid` selectors.
 3. The feature works end to end in the running app (API via Swagger at `/docs`, UI in the browser).
 4. No changes outside the feature's scope.
