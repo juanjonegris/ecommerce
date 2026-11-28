@@ -17,6 +17,10 @@ export const ConfigSchema = z.object({
     .transform((v) => v.split(',').map((s) => s.trim())),
   THROTTLE_TTL: z.coerce.number().default(60_000),
   THROTTLE_LIMIT: z.coerce.number().default(10),
+  // 'false' turns rate limiting off. Only the CI E2E job does this: every
+  // request there comes from one Next.js server IP, so the per-IP limits
+  // (login: 5/min) trip as soon as a run is slow or retries.
+  THROTTLE_ENABLED: z.stringbool().default(true),
   // Empty = dev stub mode: MailService logs the payload instead of sending.
   RESEND_API_KEY: z.string().default(''),
   MAIL_FROM: z.string().default('no-reply@localhost'),

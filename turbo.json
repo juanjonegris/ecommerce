@@ -65,6 +65,7 @@
         "CORS_ORIGINS",
         "THROTTLE_TTL",
         "THROTTLE_LIMIT",
+        "THROTTLE_ENABLED",
         "NODE_ENV",
         "API_URL",
         "STRIPE_SECRET_KEY",
