@@ -1,43 +1,41 @@
 import { ConfigSchema } from './configuration';
 
-const REQUIRED = {
-  DATABASE_URL: 'postgresql://user:pass@localhost:5432/db',
+const required = {
+  DATABASE_URL: 'postgresql://localhost:5432/test',
   REDIS_URL: 'redis://localhost:6379',
-  JWT_SECRET: 'jwt-secret',
-  JWT_REFRESH_SECRET: 'jwt-refresh-secret',
+  JWT_SECRET: 'secret',
+  JWT_REFRESH_SECRET: 'refresh-secret',
 };
 
-describe('ConfigSchema', () => {
-  describe('THROTTLE_ENABLED', () => {
+const booleanFlags = [
+  'NEWSLETTER_DOUBLE_OPT_IN',
+  'S3_FORCE_PATH_STYLE',
+  'SEARCH_HIGHLIGHT_ENABLED',
+  'THROTTLE_ENABLED',
+] as const;
+
+describe('ConfigSchema boolean flags', () => {
+  describe.each(booleanFlags)('%s', (key) => {
     it('defaults to true when unset', () => {
-      expect(ConfigSchema.parse(REQUIRED).THROTTLE_ENABLED).toBe(true);
+      expect(ConfigSchema.parse(required)[key]).toBe(true);
     });
 
-    it('parses the string "false" as false', () => {
-      const config = ConfigSchema.parse({
-        ...REQUIRED,
-        THROTTLE_ENABLED: 'false',
-      });
-
-      expect(config.THROTTLE_ENABLED).toBe(false);
+    it('parses "false" as false', () => {
+      expect(ConfigSchema.parse({ ...required, [key]: 'false' })[key]).toBe(
+        false,
+      );
     });
 
-    it('parses the string "true" as true', () => {
-      const config = ConfigSchema.parse({
-        ...REQUIRED,
-        THROTTLE_ENABLED: 'true',
-      });
-
-      expect(config.THROTTLE_ENABLED).toBe(true);
+    it('parses "true" as true', () => {
+      expect(ConfigSchema.parse({ ...required, [key]: 'true' })[key]).toBe(
+        true,
+      );
     });
 
     it('rejects a value that is not a boolean string', () => {
-      const result = ConfigSchema.safeParse({
-        ...REQUIRED,
-        THROTTLE_ENABLED: 'maybe',
-      });
-
-      expect(result.success).toBe(false);
+      expect(
+        ConfigSchema.safeParse({ ...required, [key]: 'maybe' }).success,
+      ).toBe(false);
     });
   });
 });
