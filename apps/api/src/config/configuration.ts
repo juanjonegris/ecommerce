@@ -26,7 +26,7 @@ export const ConfigSchema = z.object({
   STRIPE_CURRENCY: z.string().length(3).default('usd'),
   // Newsletter — NEWSLETTER_PROVIDER selects the adapter. Empty key forces stub.
   NEWSLETTER_PROVIDER: z.enum(['mailchimp', 'klaviyo', 'stub']).default('stub'),
-  NEWSLETTER_DOUBLE_OPT_IN: z.coerce.boolean().default(true),
+  NEWSLETTER_DOUBLE_OPT_IN: z.stringbool().default(true),
   MAILCHIMP_API_KEY: z.string().default(''),
   MAILCHIMP_AUDIENCE_ID: z.string().default(''),
   MAILCHIMP_WEBHOOK_SECRET: z.string().default(''),
@@ -42,7 +42,7 @@ export const ConfigSchema = z.object({
   S3_BUCKET: z.string().default(''),
   S3_REGION: z.string().default('us-east-1'),
   S3_PUBLIC_URL: z.string().default(''),
-  S3_FORCE_PATH_STYLE: z.coerce.boolean().default(true),
+  S3_FORCE_PATH_STYLE: z.stringbool().default(true),
   UPLOAD_MAX_BYTES: z.coerce.number().default(5_242_880),
   UPLOAD_ALLOWED_MIMES: z
     .string()
@@ -64,7 +64,7 @@ export const ConfigSchema = z.object({
     .min(20)
     .max(2000)
     .default(200),
-  SEARCH_HIGHLIGHT_ENABLED: z.coerce.boolean().default(true),
+  SEARCH_HIGHLIGHT_ENABLED: z.stringbool().default(true),
 });
 
 export type AppConfig = z.infer<typeof ConfigSchema>;
