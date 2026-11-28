@@ -59,6 +59,9 @@ import { AppService } from './app.service';
         {
           ttl: config.get<number>('THROTTLE_TTL') ?? 60_000,
           limit: config.get<number>('THROTTLE_LIMIT') ?? 10,
+          // Also skips the per-route @Throttle overrides (e.g. auth login).
+          skipIf: (): boolean =>
+            config.get<boolean>('THROTTLE_ENABLED') === false,
         },
       ],
     }),

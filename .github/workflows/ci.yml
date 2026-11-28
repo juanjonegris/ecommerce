@@ -258,6 +258,8 @@ jobs:
           JWT_REFRESH_SECRET=test-jwt-refresh-secret-do-not-use-in-prod-32chars
           API_URL=http://localhost:3001
           PUBLIC_WEB_URL=http://localhost:3000
+          # One IP drives every request in E2E; per-IP limits make runs flaky.
+          THROTTLE_ENABLED=false
           STRIPE_SECRET_KEY=
           RESEND_API_KEY=
           MAILCHIMP_API_KEY=

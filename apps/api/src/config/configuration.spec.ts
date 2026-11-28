@@ -11,6 +11,7 @@ const booleanFlags = [
   'NEWSLETTER_DOUBLE_OPT_IN',
   'S3_FORCE_PATH_STYLE',
   'SEARCH_HIGHLIGHT_ENABLED',
+  'THROTTLE_ENABLED',
 ] as const;
 
 describe('ConfigSchema boolean flags', () => {
