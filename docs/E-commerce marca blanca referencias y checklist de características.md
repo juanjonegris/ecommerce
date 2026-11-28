@@ -2,7 +2,7 @@
 
 Nov 24, 2026 · @Juanjo
 
-Objetivo: un e-commerce potente pero dentro del espectro de lo normal, reutilizable para distintos clientes. Este documento reúne referencias de inspiración y una checklist de alcance para marcar cada ítem como *núcleo*, *módulo opcional* o *fuera de alcance*.
+Objetivo: un e-commerce potente pero dentro del espectro de lo normal, reutilizable para distintos clientes. Este documento reúne referencias de inspiración y una checklist de alcance para marcar cada ítem como _núcleo_, _módulo opcional_ o _fuera de alcance_.
 
 ## Referencias para inspirarte
 
@@ -118,19 +118,19 @@ Prever desde el principio: facturación electrónica (DGI), IVA, pasarelas local
 ## Cómo usarlo
 
 1. Elegir **Medusa o Saleor como norte de arquitectura** y **Shopify como norte de producto/UX del admin**.
-2. Recorrer la checklist y marcar cada ítem como *núcleo*, *módulo opcional* o *fuera de alcance*.
+2. Recorrer la checklist y marcar cada ítem como _núcleo_, _módulo opcional_ o _fuera de alcance_.
 3. Con eso queda definido un MVP razonable y la base del sistema de módulos.
 
 ## Decisión de enfoque: plantilla neutra con catálogo realista
 
 La base se construye sin rubro, se alimenta con un catálogo de demostración realista y se adapta a cada cliente por configuración y datos. Como todavía no hay productos propios para vender, la demo es el primer "cliente".
 
-|  | A. Tienda real de un rubro | B. Marca falsa, productos imaginarios | C. Plantilla neutra con catálogo realista (elegida) |
-| --- | --- | --- | --- |
-| Qué es | Construir para un giro concreto (mascotas, ropa, etc.) | Marca inventada con productos de fantasía | Sin marca fuerte, pero con productos plausibles que ejercitan el modelo de datos |
-| Ventaja | Feedback real, ventas reales, motivación | Cero compromiso, máxima libertad | Genérica y realista a la vez; se puede forkear |
-| Riesgo | El código se contamina con reglas del rubro y forkear cuesta | Nada obliga a resolver problemas reales; queda en juguete | Exige disciplina para no meter nada específico en el núcleo |
-| Calidad como base reutilizable | Dudosa | Baja | La mejor |
+|                                | A. Tienda real de un rubro                                   | B. Marca falsa, productos imaginarios                     | C. Plantilla neutra con catálogo realista (elegida)                              |
+| ------------------------------ | ------------------------------------------------------------ | --------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Qué es                         | Construir para un giro concreto (mascotas, ropa, etc.)       | Marca inventada con productos de fantasía                 | Sin marca fuerte, pero con productos plausibles que ejercitan el modelo de datos |
+| Ventaja                        | Feedback real, ventas reales, motivación                     | Cero compromiso, máxima libertad                          | Genérica y realista a la vez; se puede forkear                                   |
+| Riesgo                         | El código se contamina con reglas del rubro y forkear cuesta | Nada obliga a resolver problemas reales; queda en juguete | Exige disciplina para no meter nada específico en el núcleo                      |
+| Calidad como base reutilizable | Dudosa                                                       | Baja                                                      | La mejor                                                                         |
 
 Por qué no B: un catálogo imaginario ("Producto 1, 2, 3") esquiva lo difícil de un e-commerce: variantes con stock distinto, productos agotados, nombres largos, precios con descuento y envíos con costos reales. Además, una marca de fantasía comunica "demo" a un cliente potencial, y un catálogo realista comunica "ya lo imagino con mis productos".
 
@@ -143,7 +143,7 @@ Cómo aplicarlo:
 
 ## Alcance realista para un proyecto unipersonal
 
-La arquitectura es un **monolito modular simple**: una app, una base de datos y carpetas por dominio (catálogo, carrito, órdenes, pagos). Los workflows con compensación y los módulos desplegables por separado de Medusa o Saleor quedan como *referencia de conceptos*, no como base obligatoria.
+La arquitectura es un **monolito modular simple**: una app, una base de datos y carpetas por dominio (catálogo, carrito, órdenes, pagos). Los workflows con compensación y los módulos desplegables por separado de Medusa o Saleor quedan como _referencia de conceptos_, no como base obligatoria.
 
 Decisiones a tomar ahora:
 

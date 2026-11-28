@@ -30,7 +30,7 @@ A new env var must be added in all of: `apps/api/src/config/configuration.ts` (z
 
 ## CI (`.github/workflows/ci.yml`)
 
-Five required jobs: `lint`, `typecheck`, `test`, `e2e`, `build`. `test` and `e2e` use `postgres:16-alpine` + `redis:7-alpine` services and run `prisma:generate` → `prisma:deploy` → `db:seed`. Never `migrate dev` in CI. No secrets are required; optional provider secrets are listed in `README.md`.
+Five required jobs: `lint`, `typecheck`, `test`, `e2e`, `build`. `test` and `e2e` use `postgres:16-alpine` + `redis:7-alpine` services and run `prisma:generate` → `prisma:deploy` → `db:seed`. `lint`, `typecheck` and `build` run `prisma:generate` too (dummy `DATABASE_URL`, no DB): without the generated client, `@prisma/client` has no `PrismaClient` and the API fails typecheck and lint. All jobs pin `ubuntu-24.04`; Playwright 1.59 cannot install chromium on `ubuntu-latest` (26.04). Never `migrate dev` in CI. No secrets are required; optional provider secrets are listed in `README.md`.
 
 ## Production images
 
