@@ -19,7 +19,7 @@ env:
 jobs:
   lint:
     name: Lint
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
@@ -36,6 +36,12 @@ jobs:
 
       - name: Install
         run: pnpm install --frozen-lockfile
+
+      - name: Prisma generate
+        run: pnpm --filter @repo/api prisma:generate
+        env:
+          # prisma.config.ts requires it; generate never connects.
+          DATABASE_URL: postgresql://ecommerce:ecommerce@localhost:5432/ecommerce
 
       - name: Restore Turbo cache
         uses: actions/cache@v4
@@ -54,7 +60,7 @@ jobs:
 
   typecheck:
     name: Typecheck
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
@@ -72,6 +78,12 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
 
+      - name: Prisma generate
+        run: pnpm --filter @repo/api prisma:generate
+        env:
+          # prisma.config.ts requires it; generate never connects.
+          DATABASE_URL: postgresql://ecommerce:ecommerce@localhost:5432/ecommerce
+
       - name: Restore Turbo cache
         uses: actions/cache@v4
         with:
@@ -86,7 +98,7 @@ jobs:
 
   test:
     name: Unit + Integration Tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     services:
       postgres:
@@ -178,7 +190,7 @@ jobs:
 
   e2e:
     name: E2E Tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     services:
       postgres:
@@ -315,7 +327,7 @@ jobs:
 
   build:
     name: Build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
@@ -332,6 +344,12 @@ jobs:
 
       - name: Install
         run: pnpm install --frozen-lockfile
+
+      - name: Prisma generate
+        run: pnpm --filter @repo/api prisma:generate
+        env:
+          # prisma.config.ts requires it; generate never connects.
+          DATABASE_URL: postgresql://ecommerce:ecommerce@localhost:5432/ecommerce
 
       - name: Restore Turbo cache
         uses: actions/cache@v4
