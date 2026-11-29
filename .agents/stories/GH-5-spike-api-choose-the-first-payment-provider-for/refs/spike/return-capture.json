@@ -1,0 +1,19 @@
+[
+  {
+    "receivedAt": "2026-11-28T21:42:04.139Z",
+    "query": {
+      "result": "success",
+      "collection_id": "191107904607",
+      "collection_status": "approved",
+      "payment_id": "191107904607",
+      "status": "approved",
+      "external_reference": "spike-order-1795901511953",
+      "payment_type": "credit_card",
+      "merchant_order_id": "46541986492",
+      "preference_id": "3887137830-0b492724-550d-4ded-874a-aa8c792ccacb",
+      "site_id": "MLU",
+      "processing_mode": "aggregator",
+      "merchant_account_id": "null"
+    }
+  }
+]
