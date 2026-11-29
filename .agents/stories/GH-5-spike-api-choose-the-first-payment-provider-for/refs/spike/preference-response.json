@@ -1,0 +1,102 @@
+{
+  "request": {
+    "items": [
+      {
+        "title": "GH-5 spike item",
+        "quantity": 1,
+        "unit_price": 100,
+        "currency_id": "UYU"
+      }
+    ],
+    "external_reference": "spike-order-1795902167623",
+    "back_urls": {
+      "success": "https://editorial-haven-okay-elizabeth.trycloudflare.com/return?result=success",
+      "failure": "https://editorial-haven-okay-elizabeth.trycloudflare.com/return?result=failure",
+      "pending": "https://editorial-haven-okay-elizabeth.trycloudflare.com/return?result=pending"
+    },
+    "notification_url": "https://editorial-haven-okay-elizabeth.trycloudflare.com/webhook"
+  },
+  "status": 201,
+  "response": {
+    "additional_info": "",
+    "auto_return": "",
+    "back_urls": {
+      "failure": "https://editorial-haven-okay-elizabeth.trycloudflare.com/return?result=failure",
+      "pending": "https://editorial-haven-okay-elizabeth.trycloudflare.com/return?result=pending",
+      "success": "https://editorial-haven-okay-elizabeth.trycloudflare.com/return?result=success"
+    },
+    "binary_mode": false,
+    "client_id": "6557594342785569",
+    "collector_id": 3887137830,
+    "coupon_code": null,
+    "coupon_labels": null,
+    "date_created": "2026-11-28T17:42:49.615-04:00",
+    "date_of_expiration": null,
+    "expiration_date_from": null,
+    "expiration_date_to": null,
+    "expires": false,
+    "external_reference": "spike-order-1795902167623",
+    "id": "3887137830-13b73653-aedb-432b-b14a-4b4b153737fa",
+    "init_point": "https://www.mercadopago.com.uy/checkout/v1/redirect?pref_id=3887137830-13b73653-aedb-432b-b14a-4b4b153737fa",
+    "internal_metadata": null,
+    "items": [
+      {
+        "id": "",
+        "category_id": "",
+        "currency_id": "UYU",
+        "description": "",
+        "title": "GH-5 spike item",
+        "quantity": 1,
+        "unit_price": 100
+      }
+    ],
+    "marketplace": "NONE",
+    "marketplace_fee": 0,
+    "metadata": {},
+    "notification_url": "https://editorial-haven-okay-elizabeth.trycloudflare.com/webhook",
+    "operation_type": "regular_payment",
+    "payer": {
+      "phone": "[redacted]",
+      "address": "[redacted]",
+      "email": "[redacted]",
+      "identification": "[redacted]",
+      "name": "",
+      "surname": "",
+      "date_created": null,
+      "last_purchase": null
+    },
+    "payment_methods": {
+      "default_card_id": null,
+      "default_payment_method_id": null,
+      "excluded_payment_methods": [
+        {
+          "id": ""
+        }
+      ],
+      "excluded_payment_types": [
+        {
+          "id": ""
+        }
+      ],
+      "installments": null,
+      "default_installments": null
+    },
+    "processing_modes": null,
+    "product_id": null,
+    "preference_expired": false,
+    "redirect_urls": {
+      "failure": "",
+      "pending": "",
+      "success": ""
+    },
+    "sandbox_init_point": "https://sandbox.mercadopago.com.uy/checkout/v1/redirect?pref_id=3887137830-13b73653-aedb-432b-b14a-4b4b153737fa",
+    "site_id": "MLU",
+    "shipments": {
+      "default_shipping_method": null,
+      "receiver_address": "[redacted]"
+    },
+    "total_amount": null,
+    "last_updated": null,
+    "financing_group": ""
+  }
+}
